@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b1c"/>
+      <stop offset=".52" stop-color="#15103b"/>
+      <stop offset="1" stop-color="#35106d"/>
+    </linearGradient>
+    <radialGradient id="violetGlow">
+      <stop offset="0" stop-color="#9b7bff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#background)"/>
+  <circle cx="1420" cy="370" r="570" fill="url(#violetGlow)"/>
+  <circle cx="420" cy="900" r="480" fill="url(#violetGlow)" opacity=".55"/>
+  <path d="M0 820 C420 700 650 1040 1050 830 S1580 650 1920 790 V1080 H0Z" fill="#050817" opacity=".38"/>
+  <g fill="#fff" opacity=".7">
+    <circle cx="250" cy="210" r="2"/><circle cx="510" cy="360" r="2"/>
+    <circle cx="900" cy="180" r="2"/><circle cx="1190" cy="270" r="2"/>
+    <circle cx="1640" cy="160" r="2"/><circle cx="1780" cy="510" r="2"/>
+    <circle cx="720" cy="720" r="2"/><circle cx="1320" cy="760" r="2"/>
+  </g>
+  <g text-anchor="middle" font-family="Inter,Arial,sans-serif">
+    <text x="960" y="505" fill="#fff" font-size="112" font-weight="700" letter-spacing="14">NOVA</text>
+    <text x="960" y="575" fill="#c4b5fd" font-size="30" letter-spacing="12">OPERATING SYSTEM</text>
+  </g>
+</svg>
