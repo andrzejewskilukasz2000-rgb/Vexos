@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Run Windows application
+Comment=Open a Windows program with Wine
+Exec=nova-run-exe %f
+TryExec=nova-run-exe
+Icon=wine
+Terminal=false
+Categories=System;Emulator;
+MimeType=application/x-ms-dos-executable;application/x-msi;
