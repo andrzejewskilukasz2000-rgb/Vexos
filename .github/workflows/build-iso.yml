@@ -34,6 +34,7 @@ jobs:
       - name: Prepare build configuration
         run: |
           chmod +x auto/config
+          chmod +x config/includes.chroot/usr/local/bin/nova-run-exe
           sudo lb config
 
       - name: Build bootable ISO
