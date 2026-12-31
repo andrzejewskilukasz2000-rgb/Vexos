@@ -1,0 +1,3 @@
+[Default Applications]
+application/x-ms-dos-executable=nova-wine.desktop
+application/x-msi=nova-wine.desktop
