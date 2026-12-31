@@ -7,6 +7,8 @@ xfce4-screenshooter
 xfce4-power-manager
 xfce4-notifyd
 xfce4-pulseaudio-plugin
+xfce4-appfinder
+plank
 
 # Networking, storage and everyday applications
 network-manager
@@ -27,6 +29,7 @@ arc-theme
 papirus-icon-theme
 fonts-noto-core
 fonts-liberation
+fonts-cantarell
 plymouth
 plymouth-themes
 
