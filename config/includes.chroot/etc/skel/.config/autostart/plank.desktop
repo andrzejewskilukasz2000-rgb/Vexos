@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NOVA Dock
+Comment=Application dock for the NOVA desktop
+Exec=plank
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+NoDisplay=false
