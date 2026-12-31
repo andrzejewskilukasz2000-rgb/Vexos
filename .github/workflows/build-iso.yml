@@ -1,0 +1,60 @@
+name: Build NOVA OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "auto/**"
+      - "config/**"
+      - ".github/workflows/build-iso.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-os-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Debian live image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install live-build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build
+
+      - name: Prepare build configuration
+        run: |
+          chmod +x auto/config
+          sudo lb config
+
+      - name: Build bootable ISO
+        run: sudo lb build
+
+      - name: Locate generated ISO
+        id: locate
+        shell: bash
+        run: |
+          ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          if [[ -z "$ISO" ]]; then
+            echo "The build finished without producing an ISO file."
+            exit 1
+          fi
+          echo "iso_path=$ISO" >> "$GITHUB_OUTPUT"
+          ls -lh "$ISO"
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-os-iso-amd64
+          path: ${{ steps.locate.outputs.iso_path }}
+          if-no-files-found: error
+          retention-days: 7
