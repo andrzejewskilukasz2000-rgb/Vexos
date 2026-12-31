@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --binary-images iso-hybrid \
+  --bootloaders "grub-efi,syslinux" \
+  --debian-installer live \
+  --debian-installer-gui false \
+  --apt-recommends true \
+  --iso-application "NOVA OS" \
+  --iso-publisher "NOVA OS Project" \
+  --iso-volume "NOVA_OS" \
+  --bootappend-live "boot=live components username=nova hostname=nova-os" \
+  "${@}"
