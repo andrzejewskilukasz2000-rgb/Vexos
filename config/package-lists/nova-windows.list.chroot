@@ -1,0 +1,6 @@
+# Windows compatibility layer and executable integration
+wine
+wine-binfmt
+winetricks
+fonts-wine
+cabextract
