@@ -44,7 +44,7 @@ Start by testing the ISO in a virtual machine. For a real computer, booting from
 
 ## Project status
 
-The repository contains the first ISO build setup. A successful GitHub Actions run is still required before an ISO can be called ready to test.
+The desktop is being styled with a macOS-inspired layout: a top system panel, a bottom Plank dock with icon magnification, dark window styling and NOVA branding. It is an original Linux desktop configuration, not Apple's macOS and does not include Apple proprietary components.\n\nThe repository contains the first ISO build setup. A successful GitHub Actions run is still required before an ISO can be called ready to test.
 
 ## License
 
