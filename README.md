@@ -1,43 +1,51 @@
 # NOVA OS
 
-NOVA OS is an experimental, Debian-based live operating system with a Windows-inspired desktop experience.
+NOVA OS is an experimental, Debian-based operating system with a modern desktop inspired by the usability of Windows.
 
-## Current stage
+## First milestone
 
-This repository contains the first bootable ISO build configuration. The initial image is a **live system**: it boots from USB without installing to the internal drive. A graphical installer will be a later milestone.
+The project is currently building an **amd64 bootable live ISO** based on Debian 13 (Trixie). It includes an XFCE desktop, a NOVA wallpaper and dark visual theme, everyday desktop tools, and Wine for running many Windows programs.
 
-### Planned features
-- XFCE desktop with NOVA OS branding
-- Start-style application menu and taskbar
-- File manager and common desktop utilities
-- Wine compatibility layer for many Windows `.exe` applications
-- Reproducible ISO builds through GitHub Actions
+This first milestone is a live image with the Debian live installer. It is not a Windows clone and does not contain Microsoft's proprietary code.
 
-### Windows application compatibility
+## Windows application support
 
-Wine can run many Windows applications, but it is not a copy of Windows and does not guarantee that every `.exe` will work. Some drivers, anti-cheat systems, DRM-protected software and games may not be compatible.
+Wine and its executable integration are included. The file manager is configured to offer Windows `.exe` and `.msi` files to Wine.
+
+Compatibility is not universal: some applications, games, anti-cheat systems, DRM, drivers and 32-bit programs may not work. Wine is a compatibility layer, not a complete Windows installation.
 
 ## Build locally
 
-On a Debian-based build machine:
+Use a Debian-based build machine with enough free disk space. From the repository directory:
 
 ```bash
 sudo apt update
 sudo apt install -y live-build
+chmod +x auto/config
+chmod +x config/includes.chroot/usr/local/bin/nova-run-exe
 sudo lb config
 sudo lb build
 ```
 
-The generated ISO is placed in the repository root as `live-image-amd64.hybrid.iso`.
+The generated ISO is placed in the repository root. The exact filename includes the selected architecture and image type.
 
 ## Build with GitHub Actions
 
-Open **Actions → Build NOVA OS ISO → Run workflow**. When the run finishes, download the `nova-os-iso` artifact.
+1. Open the **Actions** tab.
+2. Select **Build NOVA OS ISO**.
+3. Choose **Run workflow**.
+4. When the run succeeds, open its summary and download the `nova-os-iso-amd64` artifact.
 
-## Testing
+The workflow keeps the ISO artifact for seven days.
 
-First boot the ISO in a virtual machine. Only after checking that it boots and the desktop works should you try it on a USB drive. Back up important files before changing boot settings or installing any operating system.
+## Safe testing
+
+Start by testing the ISO in a virtual machine. For a real computer, booting from USB in live mode is a good next test. Do not select the installer or change partitions until you have backed up important files and are sure which disk is the target.
+
+## Project status
+
+The repository contains the first ISO build setup. A successful GitHub Actions run is still required before an ISO can be called ready to test.
 
 ## License
 
-Project configuration and original NOVA OS assets are provided under the MIT License. Debian and included third-party software retain their own licenses.
+Original NOVA OS configuration and assets are provided under the MIT License. Debian and included third-party software retain their own licenses.
