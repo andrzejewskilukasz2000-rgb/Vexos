@@ -1,0 +1,9 @@
+[PlankDockPreferences]
+DockItems=
+IconSize=48
+ZoomEnabled=true
+ZoomPercent=150
+Position=3
+Alignment=3
+HideMode=1
+Theme=Gtk+
