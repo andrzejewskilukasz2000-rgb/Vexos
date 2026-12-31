@@ -1,0 +1,37 @@
+# Desktop session
+task-xfce-desktop
+lightdm
+lightdm-gtk-greeter
+xfce4-whiskermenu-plugin
+xfce4-screenshooter
+xfce4-power-manager
+xfce4-notifyd
+xfce4-pulseaudio-plugin
+
+# Networking, storage and everyday applications
+network-manager
+network-manager-gnome
+udisks2
+gvfs
+gvfs-backends
+thunar-archive-plugin
+file-roller
+firefox-esr
+pavucontrol
+curl
+wget
+sudo
+
+# NOVA appearance
+arc-theme
+papirus-icon-theme
+fonts-noto-core
+fonts-liberation
+plymouth
+plymouth-themes
+
+# Common hardware firmware
+firmware-linux
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-realtek
