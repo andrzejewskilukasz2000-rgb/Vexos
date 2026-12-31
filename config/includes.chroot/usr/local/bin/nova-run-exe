@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
+    command -v zenity >/dev/null 2>&1 && zenity --error --text="Select one existing Windows .exe or .msi file."
+    exit 2
+fi
+
+case "$1" in
+    *.msi|*.MSI)
+        exec wine msiexec /i "$1"
+        ;;
+    *.exe|*.EXE)
+        exec wine "$1"
+        ;;
+    *)
+        command -v zenity >/dev/null 2>&1 && zenity --error --text="NOVA can launch .exe and .msi files with Wine."
+        exit 2
+        ;;
+esac
