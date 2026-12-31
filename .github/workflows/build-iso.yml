@@ -26,19 +26,23 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install live-build
+      - name: Build ISO inside Debian Trixie
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build
-
-      - name: Prepare build configuration
-        run: |
-          chmod +x auto/config
-          chmod +x config/includes.chroot/usr/local/bin/nova-run-exe
-          sudo lb config
-
-      - name: Build bootable ISO
-        run: sudo lb build
+          docker run --privileged --rm \
+            --volume "${GITHUB_WORKSPACE}:/work" \
+            --workdir /work \
+            debian:trixie-slim \
+            bash -euxo pipefail -c '
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+                live-build debootstrap ca-certificates xorriso squashfs-tools \
+                grub-pc-bin grub-efi-amd64-bin syslinux-common syslinux-utils \
+                mtools dosfstools
+              chmod +x auto/config
+              chmod +x config/includes.chroot/usr/local/bin/nova-run-exe
+              lb config
+              lb build
+            '
 
       - name: Locate generated ISO
         id: locate
